@@ -64,14 +64,13 @@ var Module=typeof unityFramework!="undefined"?unityFramework:{};var readyPromise
   var MAX_SHORT_SIDE = 1080;
   var PAGE_CLASS = 'touch-page';
 
-  // iPad の Safari は、自分を Mac だと名乗る。触れる画面の Mac はないので、それで見分ける。
-  // Android のタブレットは、Linux の PC だと名乗ることがある。触れる画面のノート PC とは、指が主な操作かどうかで見分ける
+  // iPad の Safari は自分を Mac だと名乗り、Android のタブレットは Linux の PC だと名乗ることがある。
+  // Mac にもノート PC にも触れる画面の機種があるので、触れるかどうかだけでは決めず、主な操作が指かどうかも見る。
+  // iPad は、トラックパッドをつないでも、主な操作は指のまま
   function isTablet() {
-    if (navigator.maxTouchPoints < 2) {
-      return false;
-    }
-    return /Macintosh/.test(navigator.userAgent)
-      || /Linux/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches;
+    return /Macintosh|Linux/.test(navigator.userAgent)
+      && navigator.maxTouchPoints >= 2
+      && matchMedia('(pointer: coarse)').matches;
   }
 
   if (isTablet()) {
